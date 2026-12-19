@@ -1,318 +1,346 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Resume</title>
-       <style>
-        a {
-            color: #000;
-            text-decoration: none;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="View and edit a CV for Jonathan Putra or Bellycia Angel V.">
+  <title>CV Profiles</title>
+  <script defer src="cv-store.js"></script>
+  <script defer src="profile-picker.js"></script>
+  <style>
+    :root {
+      --ink: #17211d;
+      --muted: #65706a;
+      --paper: #f4f1e9;
+      --card: rgba(255, 255, 255, 0.7);
+      --line: rgba(23, 33, 29, 0.14);
+      --green: #194f3d;
+      --red: #b43c32;
+      --shadow: 0 24px 70px rgba(28, 42, 35, 0.12);
+    }
 
-        /* Optional: keep behavior consistent on hover/focus */
-        a:hover,
-        a:focus,
-        a:active {
-            color: #000;
-            text-decoration: none;
-        }
+    * { box-sizing: border-box; }
+
+    html {
+      min-height: 100%;
+      background: var(--paper);
+    }
 
     body {
-  font-family: Arial, sans-serif;
-  font-size: 12px;
-  line-height: 1.4;
-  margin: 0;
-  color: #111;
-}
-
-h1 {
-  margin: 0 0 4px 0;
-  font-size: 26px;
-  font-weight: 700;
-  line-height: 1.1;
-}
-
-h2 {
-  margin: 10px 0 3px 0;
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-h3 {
-  margin: 0 0 2px 0;
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-p, li {
-  margin: 0 0 4px 0;
-}
-
-ul {
-  margin: 6px 0 0 18px;
-  padding: 0;
-}
-
-hr {
-  border: 0;
-  border-top: 1.5px solid #555;
-  margin: 6px 0 8px 0;
-}
-
-    a {
-        color: #000;
-        text-decoration: none;
+      min-height: 100vh;
+      margin: 0;
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 12% 12%, rgba(180, 60, 50, 0.1), transparent 27rem),
+        radial-gradient(circle at 88% 85%, rgba(25, 79, 61, 0.14), transparent 30rem),
+        var(--paper);
+      overflow-x: hidden;
     }
 
-    a:hover,
-    a:focus,
-    a:active {
-        color: #000;
-        text-decoration: none;
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.32;
+      background-image:
+        linear-gradient(rgba(23, 33, 29, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(23, 33, 29, 0.035) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: linear-gradient(to bottom, black, transparent 82%);
     }
-    </style>
+
+    .page {
+      position: relative;
+      width: min(1120px, calc(100% - 40px));
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 36px 0;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+
+    .topbar,
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.78rem;
+      font-weight: 750;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--ink);
+      border-radius: 50%;
+      font-family: Georgia, serif;
+      letter-spacing: 0;
+    }
+
+    .top-note,
+    .footer {
+      color: var(--muted);
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(520px, 1.05fr);
+      align-items: center;
+      gap: clamp(50px, 8vw, 110px);
+      padding: 70px 0 64px;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 20px;
+      color: var(--green);
+      font-size: 0.76rem;
+      font-weight: 750;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 30px;
+      height: 2px;
+      background: var(--red);
+    }
+
+    h1 {
+      max-width: 650px;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(3.5rem, 7vw, 6.7rem);
+      font-weight: 400;
+      letter-spacing: -0.06em;
+      line-height: 0.9;
+    }
+
+    h1 em {
+      color: var(--green);
+      font-weight: 400;
+    }
+
+    .intro {
+      max-width: 520px;
+      margin: 30px 0 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.5vw, 1.14rem);
+      line-height: 1.75;
+    }
+
+    .profile-list {
+      display: grid;
+      gap: 18px;
+    }
+
+    .profile-card {
+      position: relative;
+      min-height: 190px;
+      padding: 30px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 26px;
+      overflow: hidden;
+      color: var(--ink);
+      text-decoration: none;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+    }
+
+    a.profile-card:hover,
+    a.profile-card:focus-visible {
+      transform: translateY(-5px);
+      border-color: rgba(25, 79, 61, 0.45);
+      box-shadow: 0 30px 80px rgba(28, 42, 35, 0.18);
+      outline: none;
+    }
+
+    .profile-card::after {
+      content: "";
+      position: absolute;
+      right: -58px;
+      bottom: -70px;
+      width: 180px;
+      height: 180px;
+      border: 1px solid rgba(25, 79, 61, 0.1);
+      border-radius: 50%;
+    }
+
+    .profile-name {
+      display: block;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.8rem, 3vw, 2.55rem);
+      font-weight: 400;
+      line-height: 1;
+    }
+
+    .native-name {
+      display: block;
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .arrow {
+      width: 50px;
+      height: 50px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: white;
+      background: var(--green);
+      font-size: 1.35rem;
+      transition: transform 220ms ease;
+    }
+
+    a.profile-card:hover .arrow,
+    a.profile-card:focus-visible .arrow {
+      transform: translateX(4px);
+    }
+
+    .footer {
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+
+    .footer p { margin: 0; }
+
+    @media (max-width: 900px) {
+      main {
+        grid-template-columns: 1fr;
+        gap: 48px;
+        padding-top: 80px;
+      }
+
+      .profile-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .profile-card {
+        min-height: 220px;
+        grid-template-columns: 1fr auto;
+        align-content: space-between;
+      }
+
+
+    }
+
+    @media (max-width: 620px) {
+      .page {
+        width: min(100% - 28px, 1120px);
+        padding: 24px 0;
+      }
+
+      .top-note { display: none; }
+
+      main { padding: 64px 0 54px; }
+
+      h1 { font-size: clamp(3rem, 14vw, 4.25rem); }
+
+      .profile-list { grid-template-columns: 1fr; }
+
+      .profile-card {
+        min-height: 170px;
+        padding: 24px;
+      }
+
+      .footer {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+    }
+
+    .profile-card { overflow-wrap: anywhere; }
+    .draft-date { display: block; color: var(--muted); margin-top: 10px; font-size: 0.8rem; }
+    .profile-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    .profile-actions button, dialog button {
+      background: #fff; color: var(--green); border: 1px solid var(--line);
+      border-radius: 8px; min-height: 44px; padding: 8px 13px; font: inherit;
+      font-weight: 600; cursor: pointer;
+    }
+    .profile-actions button:first-child, dialog button[type=submit] { background: var(--green); color: white; }
+    #import-status:empty, #profile-error:empty { display: none; }
+    dialog {
+      width: min(410px, calc(100% - 24px)); padding: 20px; border-radius: 14px;
+      border: 1px solid var(--line); color: var(--ink);
+    }
+    dialog::backdrop { background: #18251f66; }
+    dialog h2 { margin-top: 0; }
+    dialog input { display: block; width: 100%; margin: 5px 0 15px; min-height: 44px; padding: 8px; font: inherit; }
+  </style>
 </head>
-<body style="margin: 1.0em 0 4em 0;">
-    <div style="text-align: center;">
-        <h2 style="margin-bottom: 5px;">JONATHAN PUTRA</h2>
-        <h3 style="font-weight: normal; margin-top: 0; margin-bottom: 3px;">BACKEND DEVELOPER (Golang / Microservices)</h3>
-    </div>
-    <div style="text-align: center;font-weight: normal; padding-left: 3em; padding-right: 3em;">
-        <hr style="border: 0; border-top: 2px solid #555; margin: 10px 0;">
-        <p>+628128386669 | jonathanputra134@gmail.com | <a href="https://github.com/JonathanPutra134">github.com/JonathanPutra134</a> | Jakarta, Indonesia | <a href="https://linkedin.com/in/jonathan-putra-43b928265">linkedin.com/in/jonathan-putra-43b928265</a> | <a href="https://jonathanputra134.github.io/Portfolio-Website/">https://jonathanputra134.github.io/Portfolio-Website/</a></p>
-        <hr style="border: 0; border-top: 2px solid #555; margin: 10px 0;">
-    </div>
-    <div style="font-weight: normal; padding-left: 3em; padding-right: 3em;">
-        <h2 style="margin-top: 0; margin-bottom: 3px;">PROFILE</h2>
-          <hr style="border: 0; border-top: 2px solid #555; margin: 10px 0;">
-Backend Developer with 3+ years of experience developing scalable microservices and high-performance APIs using Golang and TypeScript. Contributed to MyValue, a loyalty platform by Kompas Gramedia, by building and maintaining distributed systems using GraphQL and gRPC. Improved backend performance by 20–30% through query and caching optimization. Focused on building reliable, scalable systems in production environments.
-    </div>
-    
-<div style="font-weight: normal; padding-left: 3em; padding-right: 3em;">
-        <hr style="border: 0; border-top: 2px solid #555; margin: 10px 0;">
-    <h2 style="margin-top: 0; margin-bottom: 3px;">SKILLS</h2>
-    <hr style="border: 0; border-top: 2px solid #555; margin: 10px 0;">
-    <ul>
-        <li>
-            <b>Languages:</b> Golang, TypeScript, Python
-        </li>
-        <li>
-            <b>Backend Technologies:</b> Node.js, Express.js, Echo, GraphQL, gRPC, Protocol Buffers, Microservices
-        </li>
-        <li>
-            <b>Databases & Tools:</b> PostgreSQL, MySQL, Redis, Docker, AWS, Azure DevOps
-        </li>
-    </ul>
-</div>
-    <div style="font-weight: normal; padding-left: 3em; padding-right: 3em;">
-             <hr style="border: 0; border-top: 2px solid #555; margin: 10px 0;">
-         <h2 style="margin-top: 0; margin-bottom: 3px;">WORK EXPERIENCE</h2>
-         <hr style="border: 0; border-top: 2px solid #555; margin: 10px 0;">
-         
-        <div>
-            <h4 style="margin-top: 0; margin-bottom: 3px;">KOMPAS GRAMEDIA</h4>
-            <div style="display: flex; justify-content: space-between; align-items: center;">
-                <h4 style="margin: 0;">Backend Developer (Contract)</h4>
-                <span style="font-size: 14px; color: #555;">July 2024 - PRESENT</span>
-            </div>
-            <ul>
-                <li>
-                    Built and maintained Golang-based microservices across event, promo, membership, SSO, CMS, activity, notification, API gateway, and payment domains using Go, gRPC, Protocol Buffers, Echo, PostgreSQL, Redis, SQLBoiler, and Docker, collaborating with the front-end team to deliver on product requirements.
-                </li>
-                <li>
-                    Developed and maintained backend services for the MyValue GraphQL CMS using Node.js, TypeScript, Express.js, GraphQL, Apollo Server, PostgreSQL, Knex.js, Redis, and gRPC/Protocol Buffers, delivering features for voucher, promo, event, user, notification, permission, and point transaction workflows, including voucher secure links, voucher revocation, voucher bundle configuration, event publish and ticket purchase settings, profile and password management, notification templates, bulk on-hold approval flows, and improvements in caching, audit logging, and backend maintainability.
-                </li>
-                <li>
-                    Strengthened backend reliability and maintainability across microservices through code refactoring, unit test implementation, Go version upgrades, cache and query optimization, and root cause analysis for resolving technical bugs or production/staging issues raised by internal teams and external clients.
-                </li>
-
-                <li>
-                    Delivered backend enhancements for authentication and account security, voucher and campaign workflows, event ticketing rules, and payment integrations across a distributed microservices environment.
-                </li>
-                <li>
-                    Optimized API and Database performance using Redis as a distributed cache and query optimization techniques, reducing
-                    average response times by approximately 20–30% to ensure cost efficiency        
-                </li>
-                <li>
-                   Streamlined centralized log collection for microservices in Kubernetes using Fluent Bit and Grafana Loki, including log transformation, 
-                   label-based filtering, LogQL queries, and operational documentation.
-                </li>
-            </ul>
-            <div style="display: flex; justify-content: space-between; align-items: center;">
-                <h4 style="margin: 0;">Backend Developer (Internship & Freelance)</h4>
-                <span style="font-size: 14px; color: #555;">January 2023 - July 2024</span>
-            </div>
-            <ul>
-                <li>
-                    Developed backend features for MyValue microservices and GraphQL CMS, including API updates, query enhancements, and reporting/export functionality across core business workflows.
-                </li>
-                <li>
-                    Implemented comprehensive unit testing for the go-utils microservice and quickly adapted to Golang and TypeScript, improving code reliability and supporting team deliverables across microservices and CMS services.
-                </li>
-            </ul>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">CV</span>
+        <span>CV Profiles</span>
+      </div>
+      <span class="top-note">Drafts are saved in this browser</span>
+    </header>
+    <main>
+      <section aria-labelledby="page-title">
+        <p class="eyebrow">Curriculum Vitae</p>
+        <h1 id="page-title">Choose a <em>profile.</em></h1>
+        <p class="intro">Select a CV to view, edit or save as a PDF.</p>
+        <div class="profile-actions">
+          <button id="create-profile" type="button">+ Create profile</button>
+          <button id="import-backup" type="button">Import backup</button>
         </div>
-    </div>
-     <div style="font-weight: normal; padding-left: 3em; padding-right: 3em;">
-             <hr style="border: 0; border-top: 2px solid #555; margin: 10px 0;">
-         <h2 style="margin-top: 0; margin-bottom: 3px;">EDUCATION</h2>
-         <hr style="border: 0; border-top: 2px solid #555; margin: 10px 0;">
-        <ul>
-            <li>
-                <b>Multimedia Nusantara University</b> 
-                <br>
-                Bachelor’s Degree in Informatics - <b>GPA 3.94/4.00</b>
-            </li>
-            <li>
-                <b>Notre Dame School</b> 
-            </li>
-        </ul>
-    </div>
-    <div style="font-weight: normal; padding-left: 3em; padding-right: 3em;">
-             <hr style="border: 0; border-top: 2px solid #555; margin: 10px 0;">
-         <h2 style="margin-top: 0; margin-bottom: 3px;">PROJECTS</h2>
-         <hr style="border: 0; border-top: 2px solid #555; margin: 10px 0;">
-           <div style="display: flex; justify-content: space-between; align-items: center;">
-                <h4 style="margin: 0;  font-size: 1.1em;"> Event Recommendation System (Thesis Project)</h4>
-                <span style="font-size: 14px; color: #555;">January 2024 - May 2024</span>
-            </div>
-            <ul>
-                <li>
-                    Built a mock event search web application (Event-Hunters) serving as the platform for a hybrid recommendation system.
-                </li>
-                <li>
-                   Designed and implemented a two-stage hybrid recommendation pipeline combining content-based filtering and weighted scoring.
-                </li>
-                <li>
-                    Integrated the recommender service with the web application via REST APIs.
-                </li>
-                <li>
-                    Developed the system using Golang (Fiber) for the web service and Flask (Python) for the recommender component.     
-                </li>
-            </ul>
-
-<div style="margin-top: 0; padding-top: 0; margin-bottom: 5px; padding-bottom: 5px; font-size: 0.9em;">
-    <p style="margin-left: 20px; margin-bottom:0px; margin-top:0px;">
-        <b>Recommender Repository:</b>
-        <a href="https://github.com/JonathanPutra134/Event-Hunters-Recommender">
-            github.com/JonathanPutra134/Event-Hunters-Recommender
-        </a>
-    </p>
-    <p style="margin-left: 20px; margin-bottom:0px; margin-top:0px;">
-        <b>Website Repository:</b>
-        <a href="https://github.com/JonathanPutra134/Event-Hunters-Website">
-            github.com/JonathanPutra134/Event-Hunters-Website
-        </a>
-    </p>
-    <p style="margin-left: 20px; margin-bottom:0px; margin-top:0px;">
-        <b>Thesis:</b>
-        <a href="https://kc.umn.ac.id/id/eprint/35063">
-            kc.umn.ac.id/id/eprint/35063
-        </a>
-    </p>
-</div>
-
-
-
-            <div style="display: flex; justify-content: space-between; align-items: center;">
-                <h4 style="margin: 0;  font-size: 1.1em;"> MagFin (Student Creativity Project)</h4>
-                <span style="font-size: 14px; color: #555;">October 2022 - December 2022</span>
-            </div>
-            <ul>
-                <li>
-                    Developed MagFin, a mobile-based transaction application designed to simplify waste
-                    management transactions for a local community.
-                </li>
-                <li>
-                   Streamlined an inefficient manual transaction process by providing a platform for users to manage
-                    waste transactions digitally.
-                </li>
-                <li>
-                       <a href="https://www.umn.ac.id/program-pengabdian-kepada-masyarakat-umn-sosialisasi-pengenalan-aplikasi-magfin/">
-           This project was conducted as part of a Student Creativity Program in collaboration with
-                    Multimedia Nusantara University and Bapeda of Tangerang Regency
-        </a>
-                 
-                </li>
-            </ul>
-
-            <div style="margin-top: 0; padding-top: 0; margin-bottom: 5px; padding-bottom: 5px; font-size: 0.9em;">
-    <p style="margin-left: 20px; margin-bottom:0px; margin-top:0px;">
-       <b>Recognition:</b>
-        <a href="./images/MagfinCertificate.jfif">
-            Certificate of Appreciation
-        </a>
-    </p>
-    <p style="margin-left: 20px; margin-bottom:0px; margin-top:0px;">
-       <b>GitHub Repository:</b>
-        <a href="https://github.com/atras30/maggot-finance">
-            github.com/atras30/maggot-finance
-        </a>
-    </p>
-</div>
-    </div>
-
-    <div style="font-weight: normal; padding-left: 3em; padding-right: 3em;">
-             <hr style="border: 0; border-top: 2px solid #555; margin: 10px 0;">
-         <h2 style="margin-top: 0; margin-bottom: 3px;">AWARDS AND HONORS</h2>
-         <hr style="border: 0; border-top: 2px solid #555; margin: 10px 0;">
-        <ul>
-            <li>
-                <div style="display: flex; justify-content: space-between; align-items: center;">
-                <h4 style="margin: 0; font-weight: normal;"> <a href="./images/CumLaude.jfif" target="_blank">Degree Awarded with Distinction (Cum Laude) from Multimedia Nusantara University</a></h4>
-                <span style="font-size: 14px; color: #555;">2024</span>
-                </div>
-            </li>
-            <li>
-                <div style="display: flex; justify-content: space-between; align-items: center;">
-                <h4 style="margin: 0; font-weight: normal;"> Kompas Gramedia Scholarship Awardee</h4>
-                <span style="font-size: 14px; color: #555;">2023</span>
-                </div>
-            </li>
-            <li>
-                <div style="display: flex; justify-content: space-between; align-items: center;">
-                <h4 style="margin: 0; font-weight: normal;"> Merit-Based Academic Scholarship (2022/2023), awarded for being in the top 10% of
-                Informatics students and covering full tuition fees for one period, 2023.</h4>
-                <span style="font-size: 14px; color: #555;">2023</span>
-                </div>
-            </li>
-        </ul>
-    </div>
-    <div style="font-weight: normal; padding-left: 3em; padding-right: 3em;">
-             <hr style="border: 0; border-top: 2px solid #555; margin: 10px 0;">
-         <h2 style="margin-top: 0; margin-bottom: 3px;">ACADEMIC EXPERIENCES & CERTIFICATES</h2>
-         <hr style="border: 0; border-top: 2px solid #555; margin: 10px 0;">
-        <ul>
-            <li>
-                <div style="display: flex; justify-content: space-between; align-items: center;">
-                <h4 style="margin: 0; font-weight: normal;"> <a href="./images/TOEIC.jfif" target="_blank">TOEIC (English Proficiency) — Score: 880</a></h4>
-                <span style="font-size: 14px; color: #555;">June 2024</span>
-                </div>
-            </li>
-            <li>
-                <div style="display: flex; justify-content: space-between; align-items: center;">
-                <h4 style="margin: 0; font-weight: normal;"> <a href="./images/Certiport.jfif" target="_blank">IT Specialist - Databases by Certiport A Pearson VUE Business</a></h4>
-                <span style="font-size: 14px; color: #555;">February 2024</span>
-                </div>
-            </li>
-            <li>
-                <div style="display: flex; justify-content: space-between; align-items: center;">
-                <h4 style="margin: 0; font-weight: normal;"><a href="./images/WebProgrammingLabAssistant.jfif" target="_blank">Lab Assistant for Web Programming Course</a></h4>
-                <span style="font-size: 14px; color: #555;">July 2022</span>
-                </div>
-            </li>
-               <li>
-                <div style="display: flex; justify-content: space-between; align-items: center;">
-                <h4 style="margin: 0; font-weight: normal;"> <a href="./images/AlgorithmDataStructureLabAssistant.jfif" target="_blank">Lab Assistant for Algorithms & Data Structure</a></h4>
-                <span style="font-size: 14px; color: #555;"> January 2021</span>
-                </div>
-            </li>
-        </ul>
-    </div>
-     
-
-
+        <p id="import-status" role="status"></p>
+      </section>
+      <nav class="profile-list" aria-label="CV profiles"></nav>
+    </main>
+    <footer class="footer">
+      <p>Indonesia</p>
+      <p>© 2026 Jonathan Putra</p>
+    </footer>
+  </div>
+  <input id="backup-file" type="file" accept="application/json,.json" hidden>
+  <dialog id="profile-dialog" aria-labelledby="new-profile-heading">
+    <form id="profile-form">
+      <h2 id="new-profile-heading">Create profile</h2>
+      <label>Full name <input id="new-name" required autofocus maxlength="120"></label>
+      <button type="submit">Create CV</button>
+      <button type="button" onclick="this.closest('dialog').close()">Cancel</button>
+      <p id="profile-error" role="alert"></p>
+    </form>
+  </dialog>
 </body>
 </html>
