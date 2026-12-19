@@ -143,7 +143,6 @@ const profiles = {
     "name": "BELLYCIA ANGEL V",
     "role": "PROCUREMENT SPECIALIST",
     "contact": "Tangerang, Indonesia | bellycia456@gmail.com | (+62) 852-1311-1591 | linkedin.com/in/bellycia-angel-vallentina-446183324",
-    "photo": "images/bellycia.png",
     "sections": [
       {
         "title": "PROFILE",
@@ -153,27 +152,51 @@ const profiles = {
         "title": "WORK EXPERIENCE",
         "rows": [
           {
-            "title": "PT PELITA INTI SEJAHTERA | Tangerang, Indonesia"
-          },
-          {
-            "title": "Procurement Transaction Management",
-            "date": "January 2025 – Present",
-            "bullets": [
-              "Process and maintain supplier invoices, delivery orders and purchase orders, ensuring accurate and complete records.",
-              "Verify monthly purchase transactions against vouchers and receipts, identifying discrepancies and supporting accurate records.",
-              "Classify, file and archive financial and operational documents to support traceability and audit requirements."
+            "title": "PT PELITA INTI SEJAHTERA | Tangerang, Indonesia",
+            "positions": [
+              {
+                "title": "Procurement Transaction Management",
+                "date": "January 2025 – Present",
+                "bullets": [
+                  {
+                    "text": "Process and maintain supplier invoices, delivery orders and purchase orders, ensuring accurate and complete records."
+                  },
+                  {
+                    "text": "Verify monthly purchase transactions against vouchers and receipts, identifying discrepancies and supporting accurate records."
+                  },
+                  {
+                    "text": "Classify, file and archive financial and operational documents to support traceability and audit requirements."
+                  }
+                ]
+              }
             ]
           },
           {
-            "title": "PT GAJAH TUNGGAL TBK | Tangerang, Indonesia"
+            "title": "PT GAJAH TUNGGAL TBK | Tangerang, Indonesia",
+            "positions": [
+              {
+                "title": "Talent Acquisition & Recruitment Operations Intern",
+                "date": "September 2023 – February 2024",
+                "bullets": [
+                  {
+                    "text": "Screened candidates’ education, experience and competencies against job requirements."
+                  },
+                  {
+                    "text": "Coordinated virtual interviews with recruitment staff and communicated with candidates about invitations, assessments and updates."
+                  },
+                  {
+                    "text": "Administered psychometric tests and scored and reviewed assessment results to support recruitment decisions."
+                  }
+                ]
+              }
+            ]
           },
           {
-            "title": "Talent Acquisition & Recruitment Operations Intern",
-            "date": "September 2023 – February 2024",
-            "bullets": [
-              "Screened candidates’ education, experience and competencies against job requirements.",
-              "Coordinated virtual interviews with recruitment staff and communicated with candidates about invitations, assessments and updates.",
-              "Administered psychometric tests and scored and reviewed assessment results to support recruitment decisions."
+            "title": "",
+            "positions": [
+              {
+                "title": ""
+              }
             ]
           }
         ]
@@ -188,7 +211,128 @@ const profiles = {
             "title": "Bachelor of Psychology",
             "date": "August 2020 – December 2024",
             "bullets": [
-              "Awarded 2nd Place at PsyCoGi Fest 2023, a national-level competition organized by Universitas Bunda Mulia (UBM), bringing together university and high school/vocational students from across Indonesia."
+              {
+                "text": "Awarded 2nd Place at PsyCoGi Fest 2023, a national-level competition organized by Universitas Bunda Mulia (UBM), bringing together university and high school/vocational students from across Indonesia."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "CERTIFICATES & ACHIEVEMENTS",
+        "rows": [
+          {
+            "title": "PRDV211: Foundations of Human Communication",
+            "description": "Saylor University",
+            "date": "December 2026",
+            "bold": {
+              "description": [
+                [
+                  0,
+                  17
+                ]
+              ]
+            },
+            "bullets": [
+              {
+                "text": "Covered the forms, processes, and theories of human communication."
+              }
+            ]
+          },
+          {
+            "title": "PRDV226: Introduction to Human Resource Management",
+            "description": "Saylor University",
+            "date": "December 2026",
+            "bold": {
+              "description": [
+                [
+                  0,
+                  17
+                ]
+              ]
+            },
+            "bullets": [
+              {
+                "text": "Covered strategic HR management, including recruitment and talent selection."
+              }
+            ]
+          },
+          {
+            "title": "ESL001: Elementary English as a Second Language",
+            "description": "Saylor University",
+            "date": "December 2026",
+            "bold": {
+              "description": [
+                [
+                  0,
+                  17
+                ]
+              ]
+            },
+            "bullets": [
+              {
+                "text": "Covered basic English grammar, vocabulary, reading, and writing for everyday communication."
+              }
+            ]
+          },
+          {
+            "title": "PRDV004: Spreadsheets",
+            "description": "Saylor University",
+            "date": "December 2026",
+            "bold": {
+              "description": [
+                [
+                  0,
+                  17
+                ]
+              ]
+            },
+            "bullets": [
+              {
+                "text": "Covered spreadsheet fundamentals and applications for organizing and analyzing data."
+              }
+            ]
+          },
+          {
+            "title": "ESL005: Business-Proficient English as a Second Language",
+            "description": "Saylor University",
+            "date": "December 2026",
+            "bold": {
+              "description": [
+                [
+                  0,
+                  17
+                ]
+              ]
+            },
+            "bullets": [
+              {
+                "text": "Covered professional English correspondence, including emails, memos, and reports."
+              }
+            ]
+          },
+          {
+            "title": "Certificate of Appreciation | Sayembara Cerpen Karuna 2026"
+          },
+          {
+            "title": "Masytour Unheard",
+            "date": "October 2026",
+            "bullets": [
+              {
+                "text": "Recognized for completing an original short story through the Sekacil Mentorship Program (Batch 6)."
+              }
+            ]
+          },
+          {
+            "title": "Certificate of Appreciation | PsychoPaper Competition, Psychology Village 14"
+          },
+          {
+            "title": "Universitas Pelita Harapan",
+            "date": "April 2023",
+            "bullets": [
+              {
+                "text": "Participated in a psychology paper competition exploring self-adjustment and harmonization."
+              }
             ]
           }
         ]
@@ -200,36 +344,18 @@ const profiles = {
             "title": "Digital Content Creator | sustainHER Indonesia",
             "date": "October 2026 – Present",
             "bullets": [
-              "Develop video scripts, film and record voice-overs for short-form content about women’s safety and empowerment."
-            ]
-          }
-        ]
-      },
-      {
-        "title": "CERTIFICATES & ACHIEVEMENTS",
-        "rows": [
-          {
-            "title": "Certificate of Appreciation | Sayembara Cerpen Karuna 2026"
-          },
-          {
-            "title": "Masytour Unheard",
-            "date": "October 2026",
-            "bullets": [
-              "Recognized for completing an original short story through the Sekacil Mentorship Program (Batch 6)."
-            ]
-          },
-          {
-            "title": "Certificate of Appreciation | PsychoPaper Competition, Psychology Village 14"
-          },
-          {
-            "title": "Universitas Pelita Harapan",
-            "date": "April 2023",
-            "bullets": [
-              "Participated in a psychology paper competition exploring self-adjustment and harmonization."
+              {
+                "text": "Develop video scripts, film and record voice-overs for short-form content about women’s safety and empowerment."
+              }
             ]
           }
         ]
       }
-    ]
+    ],
+    "version": 2,
+    "photo": "images/bellycia.png",
+    "photoSize": "small",
+    "photoX": 50,
+    "photoY": 50
   }
 };
